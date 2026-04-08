@@ -1,0 +1,31 @@
+# Harness Engineering Rules
+
+本仓库采用 **Harness First**：先固定评估准则与测试数据，再写协议解析与 CLI。
+
+## 1. Test-First
+
+- 在修改任何 mDNS/DNS 解析、TXT 键值提取或输出格式化逻辑之前，必须先更新或补充 `tests/` 下的用例与 `test_cases/mock_mdns_responses.json`。
+- 新行为须有对应断言（Golden 或关键字段存在性），禁止“只改实现不加测”。
+
+## 2. Schema Enforcement
+
+- 所有对外输出的结构化数据须能映射到 `internal/model/asset.go` 中定义的类型；新增字段先改模型与 Harness，再改扫描逻辑。
+- CLI 文本输出格式以 `technical_spec.md` 中的示例为契约；改格式须同步更新 Golden 与文档。
+
+## 3. No Ad-Hoc Mocking
+
+- 优先使用 **真实语义的解码后记录**（`test_cases/mock_mdns_responses.json`）作为输入；避免在测试里手写大量重复字节切片字符串。
+- 若引入 PCAP 固件，须注明来源与脱敏方式，并转化为与 JSON 相同的逻辑结构再测解析。
+
+## 4. Validation Logic
+
+- 每个“解析函数”（如 TXT 拆键值、PTR 列表聚合）旁应有可测试的“校验或规范化”步骤：例如键排序、去重、`=` 转义规则。
+- Banner 深度须满足 `evaluation_harness.md` 中 qdiscover 与 `answers.PTR` 的 Golden；CI 中必须有断言。
+
+## 5. 并发与安全
+
+- 网段扫描须有上限（worker 数或 `errgroup` 限流），默认值写在 `technical_spec.md`，禁止无界 goroutine。
+
+## 6. 依赖
+
+- mDNS 相关库以 `technical_spec.md` 为准（默认 `github.com/hashicorp/mdns`）；更换库须更新规格与 Harness。

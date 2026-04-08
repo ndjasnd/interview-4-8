@@ -1,0 +1,89 @@
+{
+  "$schema_comment": "逻辑解码后的 mDNS 记录，供单元测试加载；非原始 DNS 二进制。",
+  "scenario": "qnap_like_nas_slw",
+  "asset": {
+    "instance_base": "slw-nas",
+    "hostname": "slw-nas.local",
+    "ipv4": "192.168.1.100",
+    "ipv6": "fe80::265e:beff:fe69:a313",
+    "mac_in_instance_name": "24:5e:be:69:a3:13",
+    "ttl": 10
+  },
+  "ptr_service_types": [
+    "_workstation._tcp.local",
+    "_http._tcp.local",
+    "_smb._tcp.local",
+    "_qdiscover._tcp.local",
+    "_device-info._tcp.local",
+    "_afpovertcp._tcp.local"
+  ],
+  "services": [
+    {
+      "port": 9,
+      "transport": "tcp",
+      "short_name": "workstation",
+      "service_type": "_workstation._tcp.local",
+      "instance_name": "slw-nas [24:5e:be:69:a3:13]",
+      "txt": []
+    },
+    {
+      "port": 5000,
+      "transport": "tcp",
+      "short_name": "http",
+      "service_type": "_http._tcp.local",
+      "instance_name": "slw-nas",
+      "txt": ["path=/"]
+    },
+    {
+      "port": 445,
+      "transport": "tcp",
+      "short_name": "smb",
+      "service_type": "_smb._tcp.local",
+      "instance_name": "slw-nas",
+      "txt": []
+    },
+    {
+      "port": 5000,
+      "transport": "tcp",
+      "short_name": "qdiscover",
+      "service_type": "_qdiscover._tcp.local",
+      "instance_name": "slw-nas",
+      "txt": [
+        "accessType=https",
+        "accessPort=86",
+        "model=TS-X64",
+        "displayModel=TS-464C",
+        "fwVer=5.2.9",
+        "fwBuildNum=20260214"
+      ]
+    },
+    {
+      "port": 0,
+      "transport": "tcp",
+      "short_name": "device-info",
+      "service_type": "_device-info._tcp.local",
+      "instance_name": "slw-nas(AFP)",
+      "txt": ["model=Xserve"]
+    },
+    {
+      "port": 548,
+      "transport": "tcp",
+      "short_name": "afpovertcp",
+      "service_type": "_afpovertcp._tcp.local",
+      "instance_name": "slw-nas(AFP)",
+      "txt": []
+    }
+  ],
+  "golden_banner_keys": {
+    "_qdiscover._tcp": [
+      "accessType",
+      "accessPort",
+      "model",
+      "displayModel",
+      "fwVer",
+      "fwBuildNum"
+    ],
+    "_http._tcp": ["path"],
+    "_device-info._tcp": ["model"]
+  }
+}
